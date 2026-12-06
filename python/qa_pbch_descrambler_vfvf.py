@@ -20,8 +20,9 @@
 #
 
 from gnuradio import gr, gr_unittest, blocks
-#import lte_swig as lte
-import lte_swig as lte
+import hashlib
+import numpy as np
+import lte
 import lte_test
 
 class qa_pbch_descrambler_vfvf (gr_unittest.TestCase):
@@ -61,14 +62,21 @@ class qa_pbch_descrambler_vfvf (gr_unittest.TestCase):
 
         # set up fg
         self.tb.run()
-        res = self.snk.data()
+        res = tuple(self.snk.data())
+        # Preserve the 3.8 output, including all scrambling hypotheses. The
+        # historical candidate comparisons below only print mismatches.
+        self.assertEqual(
+            hashlib.sha256(np.asarray(res, dtype="<f4").tobytes()).hexdigest(),
+            "7e61b01f0b7aff85d633d26efc6bd9e9f5746b6342897f980f5de8e86f97b83e")
         print((len(res)))
 
         count = 0
         for i in range(len(res)//len(n_bch)):
             part = res[len(n_bch)*i:(i+1)*len(n_bch)]
             try:
-                self.assertEqual(part, n_bch,3)
+                # 3.9 uses unittest's sequence diff, which is quadratic for
+                # long, deliberately mismatching scrambling hypotheses.
+                self.assertTrue(part == n_bch)
                 print((str(i) + "\tSUCCESS"))
             except:
                 print((str(i)))
@@ -96,14 +104,17 @@ class qa_pbch_descrambler_vfvf (gr_unittest.TestCase):
         self.descr.set_cell_id(cell_id)
         self.tb.run()
 
-        res = self.snk.data()
+        res = tuple(self.snk.data())
+        self.assertEqual(
+            hashlib.sha256(np.asarray(res, dtype="<f4").tobytes()).hexdigest(),
+            "4fa33911de46e43ec26673b7f3506014c0f4a9512ddac632100a73d9d564ef1d")
         print((len(res)))
 
         count = 0
         for i in range(len(res)//len(ref_bch)):
             part = res[len(ref_bch)*i:(i+1)*len(ref_bch)]
             try:
-                self.assertEqual(part, ref_bch,3)
+                self.assertTrue(part == tuple(ref_bch))
                 print((str(i) + "\tSUCCESS"))
             except:
                 print((str(i)))

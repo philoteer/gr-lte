@@ -24,12 +24,8 @@ description here (python/__init__.py).
 '''
 
 
-# import swig generated symbols into the lte namespace
-try:
-    # this might fail if the module is python-only
-    from .lte_swig import *
-except ImportError:
-    pass
+# Import the compiled blocks; do not hide binding or loader errors.
+from .lte_python import *
 
 # Import the Python blocks and helpers used by the GRC definitions.
 from .utils import *

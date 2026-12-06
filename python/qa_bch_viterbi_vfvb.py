@@ -61,7 +61,7 @@ class qa_bch_viterbi_vfvb (gr_unittest.TestCase):
         self.tb.run ()
 
         count = 0
-        res = self.snk.data()
+        res = tuple(self.snk.data())
         for i in range(test_range):
             try:
                 self.assertEqual(tuple(my_input[i*40:(i+1)*40]), res[i*40:(i+1)*40])

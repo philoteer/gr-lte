@@ -678,7 +678,7 @@
 
 from gnuradio import gr, gr_unittest
 from gnuradio import blocks
-import lte_swig as lte
+import lte
 
 class qa_mimo_sss_symbol_selector (gr_unittest.TestCase):
 

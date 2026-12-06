@@ -12,7 +12,7 @@ copyright_owner:
   - Johannes Demel <demel@ant.uni-bremen.de>
   - Kristian Maier <uafye@student.kit.edu>
 dependencies:
-  - gnuradio (>= 3.7.0)
+  - gnuradio (>= 3.9.0, < 3.10)
 repo: https://github.com/kit-cel/gr-lte
 stable_release: HEAD
 icon:

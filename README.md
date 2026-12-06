@@ -40,9 +40,11 @@ A lot of example flowgraphs are located in the examples folder. These include so
 
 Requirements
 ------------
-- GNU Radio 3.8.x, with Python 3, SWIG, and the analog, blocks, FFT,
-  filter and trellis components.
-    - This branch targets 3.8, not the pybind11-based 3.9 and later APIs.
+- GNU Radio 3.9.x, with Python 3, pybind11, and the analog, blocks, FFT,
+  filter, digital and trellis components.
+    - This branch targets 3.9; use `maint-3.8` for GNU Radio 3.8.
+    - A C++14 compiler and Python/NumPy development headers are required.
+      Use a pybind11 version compatible with the installed GNU Radio bindings.
     - CMake, Boost, VOLK, FFTW3 (single precision), and CppUnit are required
       to build; NumPy and SciPy are used by the Python QA/reference generator.
     
@@ -92,7 +94,7 @@ can select an isolated hierarchical-block directory.
 
 Run `ctest --output-on-failure` in the build directory to run the original QA
 and the package/GRC migration regressions. Tests do not require radio hardware.
-See [the 3.8 validation notes](docs/porting-3.8.md) for tested configurations,
+See [the 3.9 validation notes](docs/porting-3.9.md) for tested configurations,
 RTL-SDR MIB results, and preserved limitations.
 
 5. Have fun<br>

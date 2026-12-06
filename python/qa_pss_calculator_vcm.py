@@ -20,7 +20,7 @@
 # 
 
 from gnuradio import gr, gr_unittest
-import lte_swig as lte
+import lte
 
 class qa_pss_calculator_vcm (gr_unittest.TestCase):
 

@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest
-import lte_swig as lte
+import lte
 
 class qa_sss_symbol_selector_cvc (gr_unittest.TestCase):
 

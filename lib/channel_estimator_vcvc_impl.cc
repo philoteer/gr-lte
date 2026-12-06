@@ -69,7 +69,7 @@ namespace gr {
       message_port_register_in(d_msg_buf);
       set_msg_handler(
           d_msg_buf,
-          boost::bind(&channel_estimator_vcvc_impl::handle_msg, this, _1));
+          [this](pmt::pmt_t msg) { handle_msg(msg); });
 
       set_pilot_map(pilot_carriers, pilot_symbols);
     }

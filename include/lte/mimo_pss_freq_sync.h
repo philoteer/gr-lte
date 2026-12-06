@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_MIMO_PSS_FREQ_SYNC_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 #include <gnuradio/analog/sig_source.h>
 
@@ -37,7 +38,7 @@ namespace gr {
     class LTE_API mimo_pss_freq_sync : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<mimo_pss_freq_sync> sptr;
+      typedef std::shared_ptr<mimo_pss_freq_sync> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::mimo_pss_freq_sync.
@@ -47,7 +48,7 @@ namespace gr {
        * class. lte::mimo_pss_freq_sync::make is the public interface for
        * creating new instances.
        */
-      static sptr make(int fftl, int rxant, boost::shared_ptr<gr::analog::sig_source<gr_complex>> &sig);
+      static sptr make(int fftl, int rxant, std::shared_ptr<gr::analog::sig_source<gr_complex>> &sig);
     };
 
   } // namespace lte

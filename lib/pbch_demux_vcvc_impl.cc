@@ -50,7 +50,7 @@ namespace gr {
 			  d_rxant(rxant)
     {
         message_port_register_in(pmt::mp("cell_id"));
-		set_msg_handler(pmt::mp("cell_id"), boost::bind(&pbch_demux_vcvc_impl::set_cell_id_msg, this, _1));
+		set_msg_handler(pmt::mp("cell_id"), [this](pmt::pmt_t msg) { set_cell_id_msg(msg); });
 
     }
 

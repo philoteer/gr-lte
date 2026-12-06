@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest, blocks
-import lte_swig as lte
+import lte
 import numpy as np
 import pmt
 import lte_test

@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_SSS_TAGGER_CC_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API sss_tagger_cc : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<sss_tagger_cc> sptr;
+      typedef std::shared_ptr<sss_tagger_cc> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::sss_tagger_cc.

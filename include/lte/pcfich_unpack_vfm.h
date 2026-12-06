@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_PCFICH_UNPACK_VFM_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 #include <vector>
 
@@ -37,7 +38,7 @@ namespace gr {
     class LTE_API pcfich_unpack_vfm : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<pcfich_unpack_vfm> sptr;
+      typedef std::shared_ptr<pcfich_unpack_vfm> sptr;
       
       virtual void activate_debug_mode(bool ena) = 0;
       virtual std::vector<int> cfi_results() = 0;

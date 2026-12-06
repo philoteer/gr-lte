@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_MIMO_PSS_COARSE_SYNC_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API mimo_pss_coarse_sync : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<mimo_pss_coarse_sync> sptr;
+      typedef std::shared_ptr<mimo_pss_coarse_sync> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::mimo_pss_coarse_sync.

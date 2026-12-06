@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest, blocks
-import lte_swig as lte
+import lte
 import pmt
 import lte_test
 import numpy as np
@@ -65,7 +65,7 @@ class qa_channel_estimator_vcvc (gr_unittest.TestCase):
         self.estimator.set_pilot_map(rs_pos_frame, rs_val_frame)
         res_carriers = self.estimator.get_pilot_carriers()
         for i in range(len(res_carriers)):
-            self.assertEqual(res_carriers[i], tuple(rs_pos_frame[i]) )
+            self.assertEqual(tuple(res_carriers[i]), tuple(rs_pos_frame[i]) )
         print("test_001_set_pilot_map END")
 
     def test_002_t (self):

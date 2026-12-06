@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_SSS_SYMBOL_SELECTOR_CVC_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API sss_symbol_selector_cvc : virtual public gr::block
     {
      public:
-      typedef boost::shared_ptr<sss_symbol_selector_cvc> sptr;
+      typedef std::shared_ptr<sss_symbol_selector_cvc> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::sss_symbol_selector_cvc.

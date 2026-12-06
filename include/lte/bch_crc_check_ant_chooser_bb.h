@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_BCH_CRC_CHECK_ANT_CHOOSER_BB_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API bch_crc_check_ant_chooser_bb : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<bch_crc_check_ant_chooser_bb> sptr;
+      typedef std::shared_ptr<bch_crc_check_ant_chooser_bb> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::bch_crc_check_ant_chooser_bb.

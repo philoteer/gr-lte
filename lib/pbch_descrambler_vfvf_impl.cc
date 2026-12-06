@@ -58,7 +58,7 @@ namespace gr {
 		//~ printf("alignment set!\n");
 		
 		message_port_register_in(pmt::mp("cell_id"));
-		set_msg_handler(pmt::mp("cell_id"), boost::bind(&pbch_descrambler_vfvf_impl::set_cell_id_msg, this, _1));
+		set_msg_handler(pmt::mp("cell_id"), [this](pmt::pmt_t msg) { set_cell_id_msg(msg); });
 
 		// set PMT blob info
 		d_key=pmt::string_to_symbol(key);

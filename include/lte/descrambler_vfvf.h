@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_DESCRAMBLER_VFVF_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 #include <vector>
 
@@ -38,7 +39,7 @@ namespace gr {
     class LTE_API descrambler_vfvf : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<descrambler_vfvf> sptr;
+      typedef std::shared_ptr<descrambler_vfvf> sptr;
       
       virtual void set_descr_seqs(std::vector<std::vector<float> > seqs) = 0;
 

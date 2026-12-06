@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_PSS_CALCULATOR_VCM_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 #include <lte/pss_tagger_cc.h>
 #include <lte/pss_symbol_selector_cvc.h>
@@ -38,7 +39,7 @@ namespace gr {
     class LTE_API pss_calculator_vcm : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<pss_calculator_vcm> sptr;
+      typedef std::shared_ptr<pss_calculator_vcm> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::pss_calculator_vcm.

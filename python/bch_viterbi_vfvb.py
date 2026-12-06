@@ -19,7 +19,7 @@
 # Boston, MA 02110-1301, USA.
 # 
 
-from gnuradio import gr, blocks, trellis
+from gnuradio import gr, blocks, digital, trellis
 
 
 class bch_viterbi_vfvb(gr.hier_block2):
@@ -73,7 +73,8 @@ class bch_viterbi_vfvb(gr.hier_block2):
         # SK     = final state of the FSM (unknown in this example)
         # D      = dimensionality
         # TABLE  = constellation of the input symbols
-        self.vit = trellis.viterbi_combined_fb(self.fsm, K, SO, SK, D, constellation, 200)
+        self.vit = trellis.viterbi_combined_fb(
+            self.fsm, K, SO, SK, D, constellation, digital.TRELLIS_EUCLIDEAN)
         self.connect(self.app, self.vit)
         # connect all streams which are crated yet        
         #self.connect(self,self.rpt,self.vtos,self.vit)

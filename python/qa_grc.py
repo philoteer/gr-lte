@@ -95,8 +95,8 @@ class qa_grc(gr_unittest.TestCase):
                 tb.connect((decoder, 0), bits)
                 tb.connect((decoder, 1), ant)
                 tb.run()
-                self.assertEqual(bits.data(), tuple(expected))
-                self.assertEqual(ant.data(), (antennas,) * 8)
+                self.assertEqual(tuple(bits.data()), tuple(expected))
+                self.assertEqual(tuple(ant.data()), (antennas,) * 8)
 
     def test_generated_receiver(self):
         from lte_test import lte_phy

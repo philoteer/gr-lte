@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest
-import lte_swig as lte
+import lte
 
 class qa_bch_crc_check_ant_chooser_bb (gr_unittest.TestCase):
 

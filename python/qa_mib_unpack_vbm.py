@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest, blocks
-import lte_swig as lte
+import lte
 import lte_test
 
 class qa_mib_unpack_vbm (gr_unittest.TestCase):

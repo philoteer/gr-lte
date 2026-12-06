@@ -20,7 +20,7 @@
 # 
 
 from gnuradio import gr, gr_unittest
-import lte_swig as lte
+import lte
 
 class qa_sss_tagger_cc (gr_unittest.TestCase):
 

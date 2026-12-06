@@ -25,6 +25,8 @@ if(NOT PYTHONINTERP_FOUND)
     return()
 endif()
 
+add_subdirectory(bindings)
+
 ########################################################################
 # Install python sources
 ########################################################################
@@ -45,18 +47,17 @@ foreach(source ${lte_python_sources})
 endforeach()
 add_custom_target(lte_python_test_package ALL
     COMMAND ${CMAKE_COMMAND} -E copy
-        ${CMAKE_BINARY_DIR}/swig/lte_swig.py
-        $<TARGET_FILE:lte_swig>
+        $<TARGET_FILE:lte_python>
         ${CMAKE_CURRENT_BINARY_DIR}/lte
-    DEPENDS lte_swig)
+    DEPENDS lte_python)
 
 ########################################################################
 # Handle the unit tests
 ########################################################################
 include(GrTest)
 
-set(GR_TEST_TARGET_DEPS gnuradio-lte)
-set(GR_TEST_PYTHON_DIRS ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_BINARY_DIR}/swig)
+set(GR_TEST_TARGET_DEPS gnuradio-lte lte_python)
+set(GR_TEST_PYTHON_DIRS ${CMAKE_CURRENT_BINARY_DIR})
 GR_ADD_TEST(qa_mib_unpack_vbm ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mib_unpack_vbm.py)
 GR_ADD_TEST(qa_crc_check_vbvb ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_crc_check_vbvb.py)
 GR_ADD_TEST(qa_bch_crc_check_ant_chooser_bb ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_bch_crc_check_ant_chooser_bb.py)
@@ -91,6 +92,7 @@ GR_ADD_TEST(qa_mimo_sss_calculator ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_D
 GR_ADD_TEST(qa_mimo_sss_tagger ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mimo_sss_tagger.py)
 GR_ADD_TEST(qa_mimo_remove_cp ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mimo_remove_cp.py)
 GR_ADD_TEST(qa_python_package ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_python_package.py)
+GR_ADD_TEST(qa_bindings ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_bindings.py)
 GR_ADD_TEST(qa_grc ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_grc.py)
 
 # QA imports the reference generator, whose optional plots need no GUI.

@@ -21,7 +21,7 @@
 from gnuradio import gr, gr_unittest
 from gnuradio import blocks, filter
 import pmt
-import lte_swig as lte
+import lte
 import lte_test.lte_phy as t
 import numpy as np
 
@@ -49,7 +49,7 @@ class qa_mimo_pss_freq_sync(gr_unittest.TestCase):
         res = snk.data()
         self.assertComplexTuplesAlmostEqual(samples[0], res, 5)
         not_res = not_snk.data()
-        self.assertEqual(not_res, ())
+        self.assertEqual(tuple(not_res), ())
 
     def test_001_t(self):
         fftlen = 128
@@ -59,7 +59,7 @@ class qa_mimo_pss_freq_sync(gr_unittest.TestCase):
         samps = np.tile(samples[0], 5)
 
         src = blocks.vector_source_c(samps, repeat=False, vlen=1)
-        fir = filter.fir_filter_ccc(fftlen/64, taps)
+        fir = filter.fir_filter_ccc(fftlen // 64, taps)
         sync = lte.mimo_pss_coarse_sync(4, 1)
         dbg0 = blocks.message_debug()
         dbg1 = blocks.message_debug()

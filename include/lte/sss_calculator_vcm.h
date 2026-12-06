@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_SSS_CALCULATOR_VCM_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API sss_calculator_vcm : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<sss_calculator_vcm> sptr;
+      typedef std::shared_ptr<sss_calculator_vcm> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::sss_calculator_vcm.

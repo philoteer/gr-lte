@@ -55,7 +55,7 @@ namespace gr {
 
 		pmt::pmt_t msg_buf = pmt::mp("N_ant");
 		message_port_register_in(msg_buf);
-		set_msg_handler(msg_buf, boost::bind(&pre_decoder_vcvc_impl::handle_msg, this, _1));
+		set_msg_handler(msg_buf, [this](pmt::pmt_t msg) { handle_msg(msg); });
 	}
 
     /*

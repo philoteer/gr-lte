@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_ROUGH_SYMBOL_SYNC_CC_H
 
 #include <lte/api.h>
+#include <memory>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ namespace gr {
     class LTE_API rough_symbol_sync_cc : virtual public gr::sync_block
     {
      public:
-      typedef boost::shared_ptr<rough_symbol_sync_cc> sptr;
+      typedef std::shared_ptr<rough_symbol_sync_cc> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of lte::rough_symbol_sync_cc.

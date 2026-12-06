@@ -24,7 +24,7 @@ from gnuradio import gr, gr_unittest
 from gnuradio import blocks
 import pmt
 import numpy as np
-import lte_swig as lte
+import lte
 import lte_test.lte_phy as phy
 import lte_test as t
 

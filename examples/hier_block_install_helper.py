@@ -41,7 +41,7 @@ def preserve_vector_lengths(filename):
     flowgraph.import_data(platform.parse_flow_graph(filename))
     flowgraph.rewrite()
     block_file = os.path.join(platform.config.hier_block_lib_dir,
-                              flowgraph.get_option("id") + ".py.block.yml")
+                              flowgraph.get_option("id") + ".block.yml")
     with open(block_file) as source:
         data = yaml.safe_load(source)
     for direction in ("inputs", "outputs"):

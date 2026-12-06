@@ -20,7 +20,7 @@
 # 
 
 from gnuradio import gr, gr_unittest, blocks
-import lte_swig as lte
+import lte
 
 
 class qa_extract_subcarriers_vcvc(gr_unittest.TestCase):

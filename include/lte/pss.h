@@ -23,6 +23,7 @@
 #define INCLUDED_LTE_PSS_H
 
 #include <lte/api.h>
+#include <gnuradio/gr_complex.h>
 #include <cmath>
 #include <fftw3.h>
 #include <cstring>

@@ -61,11 +61,11 @@ mimo_pss_tagger_impl::mimo_pss_tagger_impl(int fftl)
     d_id_key = pmt::string_to_symbol("N_id_2");
 
     message_port_register_in(pmt::mp("lock"));
-    set_msg_handler(pmt::mp("lock"), boost::bind(&mimo_pss_tagger_impl::handle_msg_lock, this, _1));
+    set_msg_handler(pmt::mp("lock"), [this](pmt::pmt_t msg) { handle_msg_lock(msg); });
     message_port_register_in(pmt::mp("half_frame"));
-    set_msg_handler(pmt::mp("half_frame"), boost::bind(&mimo_pss_tagger_impl::handle_msg_half_frame, this, _1));
+    set_msg_handler(pmt::mp("half_frame"), [this](pmt::pmt_t msg) { handle_msg_half_frame(msg); });
     message_port_register_in(pmt::mp("N_id_2"));
-    set_msg_handler(pmt::mp("N_id_2"), boost::bind(&mimo_pss_tagger_impl::handle_msg_N_id_2, this, _1));
+    set_msg_handler(pmt::mp("N_id_2"), [this](pmt::pmt_t msg) { handle_msg_N_id_2(msg); });
 }
 
 /*

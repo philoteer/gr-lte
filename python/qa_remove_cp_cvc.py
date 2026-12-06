@@ -20,7 +20,7 @@
 #
 
 from gnuradio import gr, gr_unittest, blocks
-import lte_swig as lte
+import lte
 import pmt
 import lte_test
 
@@ -97,8 +97,8 @@ class qa_remove_cp_cvc (gr_unittest.TestCase):
     def get_tag_list(self, data_len, tag_key, N_ofdm_symbols):
         fftl = self.fftl
         slots = data_len // 7
-        cpl0 = 160*fftl/2048
-        cpl1 = 144*fftl/2048
+        cpl0 = 160*fftl//2048
+        cpl1 = 144*fftl//2048
         slotl = 7*fftl + 6*cpl1 + cpl0
         srcid = "test_src"
         tag_list = []

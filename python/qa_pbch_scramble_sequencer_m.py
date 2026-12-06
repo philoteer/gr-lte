@@ -21,7 +21,7 @@
 
 from gnuradio import gr, gr_unittest
 # from pbch_scramble_sequencer_m import pbch_scramble_sequencer_m
-import lte_swig as lte
+import lte
 
 """
 This test does essentially nothing but fails anyway. "python2 double free or corruption"
