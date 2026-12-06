@@ -80,7 +80,7 @@ def get_n_cce_available(N_ant, N_rb_dl, cfi, N_g):
         if n_syms > 1:
             rs_re = rs_re + 4 * N_rb_dl
     n_avail = total_re - (rs_re + M_used)
-    n_reg = n_avail / 4
+    n_reg = n_avail // 4
     n_cce = int(math.floor(n_reg / 9))
     return n_cce
 
@@ -101,7 +101,7 @@ def get_n_reg_available(N_ant, N_rb_dl, cfi, N_g):
         if n_syms > 1:
             rs_re = rs_re + 4 * N_rb_dl
     n_avail = total_re - (rs_re + M_used)
-    return n_avail / 4
+    return n_avail // 4
 
 
 def get_num_candidates_for_pdcch(L, pdcch_type):

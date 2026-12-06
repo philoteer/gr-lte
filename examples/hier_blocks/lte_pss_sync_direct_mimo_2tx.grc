@@ -163,7 +163,7 @@
     </param>
     <param>
       <key>decim</key>
-      <value>fftlen/64</value>
+      <value>fftlen//64</value>
     </param>
     <param>
       <key>_enabled</key>
@@ -218,7 +218,7 @@
     </param>
     <param>
       <key>decim</key>
-      <value>fftlen/64</value>
+      <value>fftlen//64</value>
     </param>
     <param>
       <key>_enabled</key>
@@ -371,7 +371,7 @@
     </param>
     <param>
       <key>grpdelay</key>
-      <value>len(taps)/2</value>
+      <value>len(taps)//2</value>
     </param>
     <param>
       <key>_coordinate</key>

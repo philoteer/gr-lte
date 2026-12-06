@@ -152,7 +152,9 @@ namespace gr {
     {
       int last_sym = get_last_processable_sym(first_sym, nitems);
       int processable_items = get_processable_items(first_sym, nitems);
-      int last_calced_sym = d_last_calced_sym;
+      // There is no previous pilot on the first call. Start interpolation at
+      // the first input symbol rather than indexing the stores with -1.
+      int last_calced_sym = d_last_calced_sym < 0 ? first_sym : d_last_calced_sym;
       //printf("first_sym = %i\tlast_sym = %i\tprocessable_items = %i\tlast_calced = %i\n", first_sym, last_sym, processable_items, last_calced_sym);
       for(int rx = 0; rx < d_rxant; rx++){
         calculate_ofdm_symbols_with_pilots(in_rx, first_sym, processable_items,
@@ -262,7 +264,7 @@ namespace gr {
       int steps = (current_sym + d_n_frame_syms - previous_sym)
           % d_n_frame_syms;
       float mult_value = 1.0f / float(steps);
-      volk_32f_x2_subtract_32f_a(d_diff_vector, estimates[current_sym],
+      volk_32f_x2_subtract_32f(d_diff_vector, estimates[current_sym],
                                  estimates[previous_sym], d_subcarriers);
       // The following VOLK OP does have serious problems if called _a. DEBUG!
       volk_32f_s32f_multiply_32f_u(d_div_vector, d_diff_vector, mult_value,
@@ -272,7 +274,7 @@ namespace gr {
       for(int i = previous_sym + 1; i < previous_sym + steps; i++){
         sym = i % d_n_frame_syms;
         //printf("interpolate symbol = %i\n", i);
-        volk_32f_x2_add_32f_a(estimates[sym], estimates[prev_sym], d_div_vector,
+        volk_32f_x2_add_32f(estimates[sym], estimates[prev_sym], d_div_vector,
                               d_subcarriers);
         prev_sym = sym;
       }
@@ -318,10 +320,10 @@ namespace gr {
        * mag(a+jb) == 1 in this case and therefore a^2+b^2 == 1
        * Calculation is simplified to (x+jy)*(a-jb)
        */
-      volk_32fc_x2_multiply_conjugate_32fc_a(d_diff_rx_rs, rx_rs, pilot_sym,
+      volk_32fc_x2_multiply_conjugate_32fc(d_diff_rx_rs, rx_rs, pilot_sym,
                                              num_pilots);
-      volk_32fc_magnitude_32f_a(diff_mag, d_diff_rx_rs, num_pilots);
-      volk_32fc_s32f_atan2_32f_a(diff_phase, d_diff_rx_rs, 1, num_pilots);
+      volk_32fc_magnitude_32f(diff_mag, d_diff_rx_rs, num_pilots);
+      volk_32fc_s32f_atan2_32f(diff_phase, d_diff_rx_rs, 1, num_pilots);
     }
 
     // make sure phase difference between 2 values is within [-PI, PI)
@@ -376,7 +378,7 @@ namespace gr {
     channel_estimator_vcvc_impl::phase_bound_between_vectors(float* first,
                                                              float* last)
     {
-      volk_32f_x2_subtract_32f_a(d_phase_bound_vector, last, first,
+      volk_32f_x2_subtract_32f(d_phase_bound_vector, last, first,
                                  d_subcarriers);
       for(int i = 0; i < d_subcarriers; i++){
         if(*(d_phase_bound_vector + i) > M_PI){

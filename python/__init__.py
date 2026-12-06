@@ -31,3 +31,9 @@ try:
 except ImportError:
     pass
 
+# Import the Python blocks and helpers used by the GRC definitions.
+from .utils import *
+from .bch_viterbi_vfvb import bch_viterbi_vfvb
+from .pbch_scramble_sequencer_m import pbch_scramble_sequencer_m
+from .rs_map_generator_m import rs_map_generator_m
+from .pcfich_scramble_sequencer_m import pcfich_scramble_sequencer_m

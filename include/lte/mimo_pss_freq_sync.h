@@ -47,7 +47,7 @@ namespace gr {
        * class. lte::mimo_pss_freq_sync::make is the public interface for
        * creating new instances.
        */
-      static sptr make(int fftl, int rxant, boost::shared_ptr<gr::analog::sig_source_c> &sig);
+      static sptr make(int fftl, int rxant, boost::shared_ptr<gr::analog::sig_source<gr_complex>> &sig);
     };
 
   } // namespace lte

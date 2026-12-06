@@ -871,7 +871,7 @@
     </param>
     <param>
       <key>interp</key>
-      <value>1536*fftl/1024</value>
+      <value>1536*fftl//1024</value>
     </param>
     <param>
       <key>maxoutbuf</key>
@@ -930,7 +930,7 @@
     </param>
     <param>
       <key>interp</key>
-      <value>1536*fftl/1024</value>
+      <value>1536*fftl//1024</value>
     </param>
     <param>
       <key>maxoutbuf</key>

@@ -21,7 +21,7 @@
 
 from gnuradio import gr, gr_unittest
 import pmt
-from pcfich_scramble_sequencer_m import pcfich_scramble_sequencer_m
+from lte import pcfich_scramble_sequencer_m
 
 
 class qa_pcfich_scramble_sequencer_m(gr_unittest.TestCase):

@@ -182,16 +182,16 @@ namespace gr {
     gr_complex
     rough_symbol_sync_cc_impl::corr(gr_complex *res, gr_complex *x, gr_complex *y, int len)
     {
-        volk_32fc_conjugate_32fc_a(y, y, len);
-        volk_32fc_x2_multiply_32fc_a(res, x, y, len);
+        volk_32fc_conjugate_32fc(y, y, len);
+        volk_32fc_x2_multiply_32fc(res, x, y, len);
 
         float* i_vector = (float*)fftwf_malloc(sizeof(float)*len);
         float* q_vector = (float*)fftwf_malloc(sizeof(float)*len);
-        volk_32fc_deinterleave_32f_x2_a(i_vector, q_vector, res, len);
+        volk_32fc_deinterleave_32f_x2(i_vector, q_vector, res, len);
         float i_result = 0.0f;
         float q_result = 0.0f;
-        volk_32f_accumulator_s32f_a(&i_result, i_vector, len);
-        volk_32f_accumulator_s32f_a(&q_result, q_vector, len);
+        volk_32f_accumulator_s32f(&i_result, i_vector, len);
+        volk_32f_accumulator_s32f(&q_result, q_vector, len);
 
         return gr_complex(i_result, q_result);
     }

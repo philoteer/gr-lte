@@ -63,7 +63,7 @@ def pre_decoding(data, h, N_ant, style):
     print("pre_decoding\t" + style)
     print(len(data))
     output = [[], []]
-    for n in range(len(data) / 2):
+    for n in range(len(data) // 2):
         h0 = h[0][2 * n]
         h1 = h[1][2 * n]
         r0 = data[2 * n]

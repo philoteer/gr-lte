@@ -154,11 +154,11 @@ namespace gr {
 
         for(int i=0; i<d_rxant; i++){
 
-            volk_32fc_x2_multiply_conjugate_32fc_a(d_out, rx, h, len);
-            volk_32f_x2_add_32f_a((float*) out, (float*) out, (float*) d_out, len*2);
+            volk_32fc_x2_multiply_conjugate_32fc(d_out, rx, h, len);
+            volk_32f_x2_add_32f((float*) out, (float*) out, (float*) d_out, len*2);
 
-            volk_32fc_magnitude_squared_32f_a(d_mag_h, h, len);
-            volk_32f_x2_add_32f_a(d_mag, d_mag, d_mag_h, len);
+            volk_32fc_magnitude_squared_32f(d_mag_h, h, len);
+            volk_32f_x2_add_32f(d_mag, d_mag, d_mag_h, len);
 
             rx  += len;
             h += len;
@@ -169,7 +169,7 @@ namespace gr {
             d_mag[i] = 1.0/d_mag[i];
 		}
 
-		volk_32fc_32f_multiply_32fc_a(out, out, d_mag, len);
+		volk_32fc_32f_multiply_32fc(out, out, d_mag, len);
 
     }
 
@@ -236,22 +236,22 @@ namespace gr {
             prepare_2_ant_vectors(h0, h1, r0, r1, rx, ce0, ce1, len);
 
             // e_x0, layer0
-            volk_32fc_x2_multiply_conjugate_32fc_a(d_mult0, r0, h0, len2);
-            volk_32fc_x2_multiply_conjugate_32fc_a(d_mult1, h1, r1, len2);
-            volk_32f_x2_add_32f_a( (float*)d_mult0, (float*)d_mult0, (float*)d_mult1, 2*len2);
-            volk_32f_x2_add_32f_a( (float*)out0,    (float*)out0,    (float*)d_mult0, 2*len2);
+            volk_32fc_x2_multiply_conjugate_32fc(d_mult0, r0, h0, len2);
+            volk_32fc_x2_multiply_conjugate_32fc(d_mult1, h1, r1, len2);
+            volk_32f_x2_add_32f( (float*)d_mult0, (float*)d_mult0, (float*)d_mult1, 2*len2);
+            volk_32f_x2_add_32f( (float*)out0,    (float*)out0,    (float*)d_mult0, 2*len2);
 
             //e_x1, layer1
-            volk_32fc_x2_multiply_conjugate_32fc_a(d_mult0, r1, h0, len2);
-            volk_32fc_x2_multiply_conjugate_32fc_a(d_mult1, h1, r0, len2);
-            volk_32f_x2_subtract_32f_a( (float*)d_mult0, (float*)d_mult0, (float*)d_mult1, 2*len2);
-            volk_32f_x2_add_32f_a( (float*)out1,    (float*)out1,    (float*)d_mult0, 2*len2);
+            volk_32fc_x2_multiply_conjugate_32fc(d_mult0, r1, h0, len2);
+            volk_32fc_x2_multiply_conjugate_32fc(d_mult1, h1, r0, len2);
+            volk_32f_x2_subtract_32f( (float*)d_mult0, (float*)d_mult0, (float*)d_mult1, 2*len2);
+            volk_32f_x2_add_32f( (float*)out1,    (float*)out1,    (float*)d_mult0, 2*len2);
 
             //sum of squared channel coeffs
-            volk_32fc_magnitude_squared_32f_a(d_mag_h, h0, len2);
-            volk_32f_x2_add_32f_a(d_mag, d_mag, d_mag_h, len2);
-            volk_32fc_magnitude_squared_32f_a(d_mag_h, h1, len2);
-            volk_32f_x2_add_32f_a(d_mag, d_mag, d_mag_h, len2);
+            volk_32fc_magnitude_squared_32f(d_mag_h, h0, len2);
+            volk_32f_x2_add_32f(d_mag, d_mag, d_mag_h, len2);
+            volk_32fc_magnitude_squared_32f(d_mag_h, h1, len2);
+            volk_32f_x2_add_32f(d_mag, d_mag, d_mag_h, len2);
 
             rx += len;
             ce0 += len;
@@ -266,8 +266,8 @@ namespace gr {
             d_mag[i] = sqrt2/d_mag[i];    //sqrt(2) because of scaling
 		}
 		//divide by sum of channel coeffs
-		volk_32fc_32f_multiply_32fc_a(out0, out0, d_mag, len2);
-		volk_32fc_32f_multiply_32fc_a(out1, out1, d_mag, len2);
+		volk_32fc_32f_multiply_32fc(out0, out0, d_mag, len2);
+		volk_32fc_32f_multiply_32fc(out1, out1, d_mag, len2);
 
 
 	}

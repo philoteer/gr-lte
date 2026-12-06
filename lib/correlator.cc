@@ -82,7 +82,7 @@ namespace gr {
         // Transform and conjugate first input
         fftwf_execute(d_plan_f);
         memcpy(d_f1, d_out, sizeof(gr_complex)*d_len);
-        volk_32fc_conjugate_32fc_a(d_f1, d_f1, d_len); //numPoints (number of complex values)
+        volk_32fc_conjugate_32fc(d_f1, d_f1, d_len); //numPoints (number of complex values)
         
         // Transform second sequence
         memcpy(d_in, d_in2, sizeof(gr_complex)*d_len);
@@ -90,7 +90,7 @@ namespace gr {
         memcpy(d_f2, d_out, sizeof(gr_complex)*d_len);
         
         // Multiply in frequency domain
-        volk_32fc_x2_multiply_32fc_a(d_res_f, d_f1, d_f2, d_len);
+        volk_32fc_x2_multiply_32fc(d_res_f, d_f1, d_f2, d_len);
         
         // Transform back to time domain
         memcpy(d_in, d_res_f, sizeof(gr_complex)*d_len);
@@ -109,7 +109,7 @@ namespace gr {
     correlator::get_maximum(int &pos, float &max )
     {
         int rlen = (2*d_len-1);
-        volk_32fc_magnitude_32f_a(d_abs, d_res_t, rlen);
+        volk_32fc_magnitude_32f(d_abs, d_res_t, rlen);
         int fpos = 0;
         float fmax = 0.0;
         for (int i = 0 ; i < rlen; i++){

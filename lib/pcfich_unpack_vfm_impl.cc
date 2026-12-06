@@ -120,7 +120,7 @@ namespace gr {
         float* mult = (float*)fftwf_malloc(sizeof(float) * 32);
         volk_32f_x2_multiply_32f_u(mult, in0, in1, len);
         float res = 0.0f;
-        volk_32f_accumulator_s32f_a(&res, mult, len);
+        volk_32f_accumulator_s32f(&res, mult, len);
         return res;
     }
 

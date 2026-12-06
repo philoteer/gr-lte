@@ -61,7 +61,6 @@ list(APPEND lte_sources
 
 list(APPEND lte_libs
     ${Boost_LIBRARIES}
-    ${GNURADIO_RUNTIME_LIBRARIES}
     ${VOLK_LIBRARIES}
     ${FFTW3F_LIBRARIES}
 )
@@ -73,7 +72,7 @@ if(NOT lte_sources)
 endif(NOT lte_sources)
 
 add_library(gnuradio-lte SHARED ${lte_sources})
-target_link_libraries(gnuradio-lte ${lte_libs} gnuradio::gnuradio-runtime gnuradio::gnuradio-filter gnuradio::gnuradio-blocks gnuradio::gnuradio-fft Volk::volk)
+target_link_libraries(gnuradio-lte ${lte_libs} gnuradio::gnuradio-runtime gnuradio::gnuradio-analog gnuradio::gnuradio-filter gnuradio::gnuradio-blocks gnuradio::gnuradio-fft Volk::volk)
 target_include_directories(gnuradio-lte
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
     PUBLIC $<INSTALL_INTERFACE:include>
@@ -114,10 +113,8 @@ add_executable(test-lte ${test_lte_sources})
 
 target_link_libraries(
   test-lte
-  ${GNURADIO_RUNTIME_LIBRARIES}
   ${Boost_LIBRARIES}
   ${CPPUNIT_LIBRARIES}
-  ${FILTER_LIBRARIES}
   gnuradio-lte
 )
 

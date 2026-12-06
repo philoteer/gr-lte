@@ -94,7 +94,7 @@ namespace gr {
 		//~ memcpy(d_scr, in, sizeof(float)*d_pn_seq_len );
 		// Calculate actual descrambled sequence
 		// Write to output buffer
-		volk_32f_x2_multiply_32f_a(d_scr, in, d_pn_seq, d_pn_seq_len);
+		volk_32f_x2_multiply_32f(d_scr, in, d_pn_seq, d_pn_seq_len);
 		memcpy(out, d_scr, sizeof(float)*d_pn_seq_len);
 		
 		//~ printf("values in\n");

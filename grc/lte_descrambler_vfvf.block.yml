@@ -32,6 +32,6 @@ templates:
     imports: import lte
     make: |-
         lte.descrambler_vfvf(${tag_key}, "seqs", ${vlen}, '${id}')
-        self.'${id}'.set_descr_seqs(${initial_seqs})
+        self.${id}.set_descr_seqs(${initial_seqs})
 
 file_format: 1

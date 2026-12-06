@@ -28,15 +28,27 @@ endif()
 ########################################################################
 # Install python sources
 ########################################################################
-GR_PYTHON_INSTALL(
-    FILES
+set(lte_python_sources
     __init__.py
     utils.py
     bch_viterbi_vfvb.py
     pbch_scramble_sequencer_m.py
     rs_map_generator_m.py
-    pcfich_scramble_sequencer_m.py DESTINATION ${GR_PYTHON_DIR}/lte
+    pcfich_scramble_sequencer_m.py
 )
+GR_PYTHON_INSTALL(FILES ${lte_python_sources} DESTINATION ${GR_PYTHON_DIR}/lte)
+
+# Exercise the package's relative imports without requiring a prior install.
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/lte)
+foreach(source ${lte_python_sources})
+    configure_file(${source} lte/${source} COPYONLY)
+endforeach()
+add_custom_target(lte_python_test_package ALL
+    COMMAND ${CMAKE_COMMAND} -E copy
+        ${CMAKE_BINARY_DIR}/swig/lte_swig.py
+        $<TARGET_FILE:lte_swig>
+        ${CMAKE_CURRENT_BINARY_DIR}/lte
+    DEPENDS lte_swig)
 
 ########################################################################
 # Handle the unit tests
@@ -44,7 +56,7 @@ GR_PYTHON_INSTALL(
 include(GrTest)
 
 set(GR_TEST_TARGET_DEPS gnuradio-lte)
-set(GR_TEST_PYTHON_DIRS ${CMAKE_BINARY_DIR}/swig)
+set(GR_TEST_PYTHON_DIRS ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_BINARY_DIR}/swig)
 GR_ADD_TEST(qa_mib_unpack_vbm ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mib_unpack_vbm.py)
 GR_ADD_TEST(qa_crc_check_vbvb ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_crc_check_vbvb.py)
 GR_ADD_TEST(qa_bch_crc_check_ant_chooser_bb ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_bch_crc_check_ant_chooser_bb.py)
@@ -78,3 +90,9 @@ GR_ADD_TEST(qa_mimo_sss_symbol_selector ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOU
 GR_ADD_TEST(qa_mimo_sss_calculator ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mimo_sss_calculator.py)
 GR_ADD_TEST(qa_mimo_sss_tagger ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mimo_sss_tagger.py)
 GR_ADD_TEST(qa_mimo_remove_cp ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_mimo_remove_cp.py)
+GR_ADD_TEST(qa_python_package ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_python_package.py)
+GR_ADD_TEST(qa_grc ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_grc.py)
+
+# QA imports the reference generator, whose optional plots need no GUI.
+get_property(lte_python_tests DIRECTORY PROPERTY TESTS)
+set_tests_properties(${lte_python_tests} PROPERTIES ENVIRONMENT "MPLBACKEND=Agg")

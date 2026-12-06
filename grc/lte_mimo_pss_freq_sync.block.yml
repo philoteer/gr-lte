@@ -23,6 +23,6 @@ inputs:
 
 templates:
     imports: import lte
-    make: lte.mimo_pss_freq_sync(${fftl},${rxant},self.${sig})
+    make: lte.mimo_pss_freq_sync(${fftl},${rxant},self.${sig()})
 
 file_format: 1

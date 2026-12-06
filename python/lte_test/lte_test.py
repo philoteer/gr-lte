@@ -359,9 +359,9 @@ def map_reg(symbol, reg, index, cell_id, has_rs_syms):
 
 def get_freq_domain_index(cell_id, n_free_reg, m, i):
     n0 = n_free_reg  # where does this value come from?
-    stp0 = int(cell_id) * int(n_free_reg) / n0
+    stp0 = int(cell_id) * int(n_free_reg) // n0
     stp1 = m
-    stp2 = i * n_free_reg / 3
+    stp2 = i * n_free_reg // 3
     stp = stp0 + stp1 + stp2
     ni = int(stp) % n_free_reg
     #print "{0} + {1} + {2} = {3}\t\t{4}".format(stp0, stp1, stp2, stp, ni)
@@ -410,8 +410,8 @@ def transform_symbol_to_time_domain(symbol, fftl, nsym):
     N_rb_dl = int(len(symbol) // 12)
     # map used symbols to correct subcarriers
     f_vec = np.zeros(fftl, dtype=np.complex)
-    f_vec[1:12 * N_rb_dl / 2 + 1] = symbol[12 * N_rb_dl / 2:12 * N_rb_dl]
-    f_vec[fftl - 12 * N_rb_dl / 2:fftl] = symbol[0:12 * N_rb_dl / 2]
+    f_vec[1:12 * N_rb_dl // 2 + 1] = symbol[12 * N_rb_dl // 2:12 * N_rb_dl]
+    f_vec[fftl - 12 * N_rb_dl // 2:fftl] = symbol[0:12 * N_rb_dl // 2]
 
     # do an IFFT
     t_vec = np.fft.ifft(f_vec, fftl)
