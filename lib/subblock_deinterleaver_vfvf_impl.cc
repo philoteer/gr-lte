@@ -25,6 +25,7 @@
 #include <gnuradio/io_signature.h>
 #include "subblock_deinterleaver_vfvf_impl.h"
 #include <cstdio>
+#include <vector>
 
 namespace gr {
   namespace lte {
@@ -87,7 +88,7 @@ namespace gr {
 		int Nd   = csub * rsub - len;
 		
 		// Initialize vector array with zeros for NULL symbols
-		__GR_VLA(unsigned int, y, rsub*csub);
+		std::vector<unsigned int> y(rsub*csub);
 		for (int i=0;i<Nd;i++){
 			y[i]=0;	
 		}
@@ -119,7 +120,7 @@ namespace gr {
 		delete[] mat;
 
 		// Read out matrix to vector columnwise.
-		__GR_VLA(unsigned int, v, rsub * csub);
+		std::vector<unsigned int> v(rsub * csub);
 		for (int c=0;c<csub;c++){
 			for (int r=0;r<rsub;r++){
 				v[rsub*c+r]=interl_mat[r][c];

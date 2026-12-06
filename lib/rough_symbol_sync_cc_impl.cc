@@ -29,6 +29,7 @@
 #include <volk/volk.h>
 
 #include <cstdio>
+#include <algorithm>
 
 namespace gr {
   namespace lte {
@@ -171,6 +172,9 @@ namespace gr {
             nout = noutput_items;
         }
 
+        // 3.10 may offer a short output window even when forecast supplies
+        // enough lookahead for correlation. Never overrun that output window.
+        nout = std::min(nout, noutput_items);
         // actually the next block doesn't care about the exact tag position. Only the value and key are important.
         memcpy(out, in, sizeof(gr_complex)*nout*d_vlen );
         add_item_tag(0,nitems_read(0)+5,d_key, pmt::from_long(d_sym_pos),d_tag_id);

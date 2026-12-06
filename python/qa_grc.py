@@ -66,11 +66,20 @@ class qa_grc(gr_unittest.TestCase):
         platform = Platform(version=gr.version(), version_parts=gr.version().split("."),
                             prefs=gr.prefs())
         platform.build_library()
-        for name in ("lte_top_block_mimo_2tx", "lte_top_block_mimo_4tx"):
+        for name in ("lte_top_block_siso_m",
+                     "lte_top_block_mimo_2tx", "lte_top_block_mimo_4tx"):
             with self.subTest(flowgraph=name):
                 filename = str(self.source / "examples" / (name + ".grc"))
                 flowgraph = platform.make_flow_graph()
-                flowgraph.import_data(platform.parse_flow_graph(filename))
+                data = platform.parse_flow_graph(filename)
+                if name == "lte_top_block_siso_m" and "limesdr_source" not in platform.blocks:
+                    # The optional gr-limesdr OOT is not needed to validate the
+                    # receiver/Qt code. Substitute only the RF source in memory.
+                    for block in data["blocks"]:
+                        if block["id"] == "limesdr_source":
+                            block["id"] = "blocks_null_source"
+                            block["parameters"] = {"type": "complex"}
+                flowgraph.import_data(data)
                 flowgraph.grc_file_path = filename
                 flowgraph.rewrite()
                 flowgraph.validate()

@@ -62,7 +62,7 @@ list(APPEND lte_sources
 list(APPEND lte_libs
     ${Boost_LIBRARIES}
     ${VOLK_LIBRARIES}
-    ${FFTW3F_LIBRARIES}
+    fftw3f::fftw3f
 )
 
 set(lte_sources "${lte_sources}" PARENT_SCOPE)

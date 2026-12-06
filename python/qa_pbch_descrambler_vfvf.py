@@ -45,6 +45,14 @@ class qa_pbch_descrambler_vfvf (gr_unittest.TestCase):
     def tearDown(self):
         self.tb = None
 
+    def test_pn_sequence_cell_ids(self):
+        # Cover the dynamic scratch buffers replacing GNU Radio's removed VLA macro.
+        for cell_id in (0, 1, 123, 124, 503):
+            with self.subTest(cell_id=cell_id):
+                self.descr.set_cell_id(cell_id)
+                expected = lte_test.nrz_encoding(lte_test.pn_generator(1920, cell_id))
+                self.assertEqual(self.descr.pn_sequence(), expected)
+
     def test_001_t(self):
         cell_id = 124
         N_ant = 2

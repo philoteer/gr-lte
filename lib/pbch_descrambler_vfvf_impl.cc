@@ -29,6 +29,7 @@
 #include <volk/volk.h>
 
 #include <cstdio>
+#include <vector>
 
 namespace gr {
   namespace lte {
@@ -141,7 +142,7 @@ namespace gr {
 		const int Nc=1600; //Constant is defined in standard
 		int cinit=cell_id;
 
-		__GR_VLA(char, x2, 3 * len + Nc);
+		std::vector<char> x2(3 * len + Nc);
 		for (int i = 0; i<31; i++){
 				char val = cinit%2;
 				cinit = floor(cinit/2);
@@ -149,7 +150,7 @@ namespace gr {
 		}
 
 		char *c=new char[len];
-		__GR_VLA(char, x1, 3 * len + Nc);
+		std::vector<char> x1(3 * len + Nc);
 		// initialization for first 35 elements is needed. (Otherwise READ BEFORE WRITE ERROR)
 		for (int i = 0 ; i < 35 ; i++){
 			x1[i]=0;

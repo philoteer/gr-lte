@@ -64,7 +64,9 @@ def main():
     files.remove(descrambler)
     files.insert(0, descrambler)
     for file in files:
-        proc = ["grcc", file]
+        # 3.10 defaults to the current directory; explicitly select the user
+        # hierarchy directory (including a configured GRC_HIER_PATH).
+        proc = ["grcc", "--user-lib-dir", file]
         print(proc, flush=True)
         subprocess.check_call(proc)
         preserve_vector_lengths(file)

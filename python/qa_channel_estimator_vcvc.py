@@ -95,7 +95,7 @@ class qa_channel_estimator_vcvc (gr_unittest.TestCase):
         self.tb.run ()
         # check data
         #print pmt.pmt_symbol_to_string(tag_list[0].key)
-        expected = np.ones((subcarriers,), dtype=np.complex)
+        expected = np.ones((subcarriers,), dtype=complex)
         res = self.snk.data()
 
         failed = 0

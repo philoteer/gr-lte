@@ -35,7 +35,7 @@ class qa_pcfich_demux_vcvc (gr_unittest.TestCase):
         self.msg_buf_name = "cell_id"
         n_carriers = 12 * N_rb_dl
         n_cfi_vec = 16
-        intu = np.zeros(n_carriers, dtype=np.complex)
+        intu = np.zeros(n_carriers, dtype=complex)
 
         self.src0 = blocks.vector_source_c(intu, False, n_carriers)
         self.demux = lte.pcfich_demux_vcvc(N_rb_dl, self.key, self.out_key, self.msg_buf_name)

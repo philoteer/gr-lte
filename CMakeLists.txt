@@ -63,14 +63,15 @@ if((CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR
 endif()
 
 IF(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    SET(CMAKE_CXX_STANDARD 14)
+    SET(CMAKE_CXX_STANDARD 17)
 ELSEIF(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    SET(CMAKE_CXX_STANDARD 14)
+    SET(CMAKE_CXX_STANDARD 17)
 ELSEIF(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    SET(CMAKE_CXX_STANDARD 14)
+    SET(CMAKE_CXX_STANDARD 17)
 ELSE()
     message(WARNING "C++ standard could not be set because compiler is not GNU, Clang or MSVC.")
 ENDIF()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 IF(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     SET(CMAKE_C_STANDARD 11)
@@ -106,7 +107,7 @@ endif()
 ########################################################################
 # Install directories
 ########################################################################
-find_package(Gnuradio "3.9" REQUIRED COMPONENTS analog blocks fft filter digital trellis)
+find_package(Gnuradio "3.10" REQUIRED COMPONENTS analog blocks fft filter digital trellis)
 include(GrVersion)
 
 include(GrPlatform) #define LIB_SUFFIX
@@ -153,7 +154,7 @@ endif(APPLE)
 ########################################################################
 #find_package(Doxygen)
 find_package(CppUnit)
-find_package(FFTW3f)
+find_package(FFTW3f REQUIRED)
 find_package(Volk)
 
 if(NOT CPPUNIT_FOUND)
@@ -174,14 +175,12 @@ include_directories(
     ${Boost_INCLUDE_DIRS}
     ${CPPUNIT_INCLUDE_DIRS}
     ${VOLK_INCLUDE_DIRS}
-    ${FFTW3F_INCLUDE_DIRS}
 )
 
 link_directories(
     ${Boost_LIBRARY_DIRS}
     ${CPPUNIT_LIBRARY_DIRS}
     ${VOLK_LIBRARY_DIRS}
-    ${FFTW3F_LIBRARY_DIRS}
 )
 
 # Set component parameters

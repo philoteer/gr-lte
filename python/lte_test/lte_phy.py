@@ -39,7 +39,7 @@ def generate_phy_frame(cell_id, N_rb_dl, N_ant):
 
 def generate_phy_frame_layer(ant, cell_id, N_rb_dl):
     Ncp = 1  # a value defined by LTE standard. Here never used different
-    frame = np.zeros((140, 12 * N_rb_dl), dtype=np.complex)
+    frame = np.zeros((140, 12 * N_rb_dl), dtype=complex)
     if ant == 0 or ant == 1:
         for i in range(20):
             frame[7 * i] = map_pilots_to_symbol(frame[7 * i], i, 0, ant, cell_id, N_rb_dl, Ncp)

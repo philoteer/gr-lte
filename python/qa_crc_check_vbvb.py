@@ -47,6 +47,23 @@ class qa_crc_check_vbvb (gr_unittest.TestCase):
     def tearDown (self):
         self.tb = None
 
+    def test_crc_scratch_buffer_and_antenna_masks(self):
+        for antennas, mask in ((1, 0), (2, 65535), (4, 21845)):
+            with self.subTest(antennas=antennas):
+                mib = lte_test.pack_mib(6, 0, 1.0, 512)
+                valid = lte_test.crc_checksum(mib, antennas)
+                invalid = valid[:]
+                invalid[-1] ^= 1
+                tb = gr.top_block()
+                crc = lte.crc_check_vbvb(24, mask)
+                bits, checks = blocks.vector_sink_b(24), blocks.vector_sink_b()
+                tb.connect(blocks.vector_source_b(valid + invalid, False, 40), crc)
+                tb.connect((crc, 0), bits)
+                tb.connect((crc, 1), checks)
+                tb.run()
+                self.assertEqual(tuple(bits.data()), tuple(mib * 2))
+                self.assertEqual(tuple(checks.data()), (1, 0))
+
     def test_001_t (self):
         # set up fg
         N_rb_dl = 50

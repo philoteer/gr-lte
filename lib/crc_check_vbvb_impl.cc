@@ -26,6 +26,7 @@
 #include "crc_check_vbvb_impl.h"
 
 #include <cstdio>
+#include <vector>
 
 namespace gr {
   namespace lte {
@@ -86,7 +87,7 @@ namespace gr {
         char *out0 = (char *) output_items[0];
 		char *out1 = (char *) output_items[1];
 		
-		__GR_VLA(char, bytes, d_data_len / 8);
+		std::vector<char> bytes(d_data_len / 8);
 		for(int items = 0 ; items < noutput_items ; items++){
 
 			for(int i = 0 ; i < d_data_len/8 ; i++){
@@ -97,7 +98,7 @@ namespace gr {
 				rx_check += in[d_data_len+(15-i)] * d_exp[i];
 			}
 			lte_crc_16.reset();
-			lte_crc_16.process_block(bytes, &bytes[d_data_len/8]);
+			lte_crc_16.process_block(bytes.data(), bytes.data() + bytes.size());
 			int checksum = lte_crc_16.checksum();
 			checksum = checksum ^ d_final_xor; // bitwise XOR
 			//~ printf("final_xor = %i\tchecksum result = %i\t expected = %i\n", d_final_xor, checksum, rx_check );

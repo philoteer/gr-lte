@@ -32,7 +32,7 @@ class qa_pbch_demux_vcvc (gr_unittest.TestCase):
         self.N_rb_dl = N_rb_dl = 50
         self.key = key = "symbol"
         n_carriers = 12*N_rb_dl
-        intu = np.zeros(n_carriers,dtype=np.complex)
+        intu = np.zeros(n_carriers,dtype=complex)
 
         self.src1 = blocks.vector_source_c( intu, False, n_carriers)
         #self.src2 = blocks.vector_source_c( intu, False, n_carriers)

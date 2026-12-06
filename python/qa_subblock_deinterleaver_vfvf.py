@@ -40,6 +40,23 @@ class qa_subblock_deinterleaver_vfvf (gr_unittest.TestCase):
     def tearDown (self):
         self.tb = None
 
+    def test_scratch_buffers_and_group_sizes(self):
+        # Exercise both complete rows and NULL padding in the former VLA buffers.
+        for groups in (32, 40, 64, 80):
+            for items in (1, 3):
+                with self.subTest(groups=groups, items=items):
+                    expected = list(range(groups * items))
+                    grouped = [expected[i:i + items]
+                               for i in range(0, len(expected), items)]
+                    data = [value for group in lte_test.interleave(grouped)
+                            for value in group]
+                    tb = gr.top_block()
+                    sink = blocks.vector_sink_f(groups * items)
+                    tb.connect(blocks.vector_source_f(data, False, groups * items),
+                               lte.subblock_deinterleaver_vfvf(groups, items), sink)
+                    tb.run()
+                    self.assertEqual(tuple(sink.data()), tuple(expected))
+
     def test_001_t (self):
         # set up fg
         self.tb.run ()

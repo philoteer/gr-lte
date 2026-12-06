@@ -105,7 +105,7 @@ def generate_subframe(pdcch_data, hi, N_rb_dl, cell_id, N_ant, N_g, n_sub, cfi):
         cfi_syms = cfi_syms + 1
     ns = n_sub * 2
     n_carriers = 12 * N_rb_dl
-    subframe = np.zeros((N_ant, 14, n_carriers), dtype=np.complex)
+    subframe = np.zeros((N_ant, 14, n_carriers), dtype=complex)
     pcfich = encode_pcfich(cfi, cell_id, ns, N_ant)
     style = "tx_diversity"
     cp_len = "normal"
@@ -409,7 +409,7 @@ def get_cpX_length(fftl):
 def transform_symbol_to_time_domain(symbol, fftl, nsym):
     N_rb_dl = int(len(symbol) // 12)
     # map used symbols to correct subcarriers
-    f_vec = np.zeros(fftl, dtype=np.complex)
+    f_vec = np.zeros(fftl, dtype=complex)
     f_vec[1:12 * N_rb_dl // 2 + 1] = symbol[12 * N_rb_dl // 2:12 * N_rb_dl]
     f_vec[fftl - 12 * N_rb_dl // 2:fftl] = symbol[0:12 * N_rb_dl // 2]
 
@@ -429,7 +429,7 @@ def transform_layer_to_time_domain(frame_layer, fftl):
     # frame_layer contains OFDM symbols as arrays within an array
     assert(len(frame_layer) % 7 == 0)
     n_slots = int(len(frame_layer) // 7)
-    stream = np.zeros(n_slots * (7 * fftl + 6 * get_cpX_length(fftl) + get_cp0_length(fftl)), dtype=np.complex)
+    stream = np.zeros(n_slots * (7 * fftl + 6 * get_cpX_length(fftl) + get_cp0_length(fftl)), dtype=complex)
     pos = 0
     for nsym, symbol in enumerate(frame_layer):
         t_vec = transform_symbol_to_time_domain(symbol, fftl, nsym)
